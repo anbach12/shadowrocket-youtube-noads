@@ -45,11 +45,4 @@ Sin esto los anuncios **no** se quitan.
 - Opciones del script (en el campo `argument`): `blockShorts` (ocultar Shorts), `blockUpload` (botón de subir), `captionLang` (código de idioma para traducir subtítulos, p. ej. `es`, u `off`).
 - Mientras Shadowrocket esté activo, el tráfico de YouTube se descifra en tu propio teléfono. No compartas el certificado ni su contraseña.
 
-## Instagram (experimental)
-Módulo aparte, no toca el de YouTube:
-```
-https://raw.githubusercontent.com/anbach12/shadowrocket-youtube-noads/main/instagram-noads.module
-```
-Si Instagram deja de cargar el feed con el módulo activo, desactívalo.
 
-Facebook y TikTok no están incluidos: sus apps no aceptan el certificado de Shadowrocket (certificate pinning), así que no se pueden limpiar sus anuncios desde aquí.
