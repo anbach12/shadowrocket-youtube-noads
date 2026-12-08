@@ -1,0 +1,12 @@
+#!name=Instagram sin anuncios (experimental)
+#!desc=Quita publicaciones patrocinadas, recomendados y "sugerencias para ti" del feed, Reels y Explorar de Instagram. Usa el mismo certificado HTTPS. Si Instagram deja de cargar, desactiva este módulo. Script: xiaoyinge/Shadowrocket-X-AdBlock
+
+[Rule]
+# Forzar HTTPS normal (sin QUIC) para que se pueda descifrar
+AND,((DOMAIN,i.instagram.com),(PROTOCOL,UDP)),REJECT
+
+[Script]
+IG-AdBlock = type=http-response,pattern=^https?:\/\/(i|www)\.instagram\.com\/(api\/v1\/(feed|discover|clips|explore|tags)\/|(api\/)?graphql),requires-body=1,max-size=-1,script-path=https://raw.githubusercontent.com/xiaoyinge/Shadowrocket-X-AdBlock/main/ig_ads.js
+
+[MITM]
+hostname = %APPEND% i.instagram.com
