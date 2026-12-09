@@ -1,0 +1,40 @@
+#!name=Apps y juegos sin anuncios
+#!desc=Bloquea las redes de anuncios que usan juegos y apps gratuitas (AdMob, AppLovin, Unity Ads, ironSource, etc.). Solo bloquea por dominio: no necesita certificado ni descifrado. Puede desactivar los botones de "ver anuncio para obtener recompensa".
+
+[Rule]
+# Google AdMob / Ad Manager
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN,adservice.google.com,REJECT
+# AppLovin
+DOMAIN-SUFFIX,applovin.com,REJECT
+DOMAIN-SUFFIX,applvn.com,REJECT
+# Unity Ads
+DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
+# ironSource
+DOMAIN-SUFFIX,supersonicads.com,REJECT
+DOMAIN-SUFFIX,ironsrc.mobi,REJECT
+# Vungle / Liftoff
+DOMAIN-SUFFIX,vungle.com,REJECT
+DOMAIN-SUFFIX,liftoff.io,REJECT
+# Mintegral
+DOMAIN-SUFFIX,mintegral.com,REJECT
+DOMAIN-SUFFIX,mintegral.net,REJECT
+DOMAIN-SUFFIX,rayjump.com,REJECT
+# Pangle
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pangleglobal.com,REJECT
+# Chartboost, AdColony, InMobi, Fyber, Smaato, Tapjoy
+DOMAIN-SUFFIX,chartboost.com,REJECT
+DOMAIN-SUFFIX,adcolony.com,REJECT
+DOMAIN-SUFFIX,inmobi.com,REJECT
+DOMAIN-SUFFIX,fyber.com,REJECT
+DOMAIN-SUFFIX,inner-active.mobi,REJECT
+DOMAIN-SUFFIX,smaato.net,REJECT
+DOMAIN-SUFFIX,tapjoy.com,REJECT
+DOMAIN-SUFFIX,tapjoyads.com,REJECT
+# Meta Audience Network (anuncios de Meta dentro de otras apps)
+DOMAIN,an.facebook.com,REJECT
+# Amazon Ads
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT

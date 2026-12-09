@@ -46,3 +46,10 @@ Sin esto los anuncios **no** se quitan.
 - Mientras Shadowrocket esté activo, el tráfico de YouTube se descifra en tu propio teléfono. No compartas el certificado ni su contraseña.
 
 
+
+## Apps y juegos (redes de anuncios)
+Módulo aparte que bloquea AdMob, AppLovin, Unity Ads, ironSource y otras redes. No necesita certificado.
+```
+https://raw.githubusercontent.com/anbach12/shadowrocket-youtube-noads/main/apps-noads.module
+```
+Si alguna app o juego deja de funcionar, desactiva este módulo.
