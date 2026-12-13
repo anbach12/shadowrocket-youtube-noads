@@ -1,0 +1,93 @@
+# Shadowrocket: 2026-10-30 14:42:15
+[General]
+bypass-system = true
+ipv6 = true
+prefer-ipv6 = false
+dns-server = 223.5.5.5, 119.29.29.29, 8.8.8.8, 1.1.1.1
+dns-direct-system = false
+icmp-auto-reply = true
+skip-proxy = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/3, ::1/128, fc00::/7, fd00::/8, fe80::/10, ff00::/8, localhost, *.local, e.crashlytics.com, captive.apple.com
+bypass-tun = 239.255.255.250/32
+hijack-dns = 8.8.8.8:53, 1.1.1.1:53
+
+[Proxy Group]
+Auto = url-test,policy-regex-filter=.*,interval=300,timeout=5
+
+[Rule]
+DOMAIN-SUFFIX,discord.com,PROXY
+DOMAIN-SUFFIX,discordapp.com,PROXY
+DOMAIN-SUFFIX,discordapp.net,PROXY
+DOMAIN-SUFFIX,discord.gg,PROXY
+DOMAIN-SUFFIX,discord.media,PROXY
+DOMAIN-SUFFIX,discord.co,PROXY
+IP-CIDR,66.22.192.0/18,PROXY,no-resolve
+IP-CIDR,162.159.128.0/18,PROXY,no-resolve
+DOMAIN-SUFFIX,duihuanm.jqk97.com,REJECT
+RULE-SET,DOMAIN-SUFFIX,TIKTOK.COM,PROXY
+DOMAIN-SUFFIX,tiktokv.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn-us.com,PROXY
+DOMAIN-SUFFIX,tiktokv.us,PROXY
+DOMAIN-SUFFIX,byteoversea.com,PROXY
+DOMAIN-SUFFIX,ibyteimg.com,PROXY
+DOMAIN-SUFFIX,muscdn.com,PROXY
+DOMAIN-SUFFIX,musical.ly,PROXY
+DOMAIN-SUFFIX,p16-tiktokcdn.com,PROXY
+DOMAIN-SUFFIX,tiktokv.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn-us.com,PROXY
+DOMAIN-SUFFIX,tiktokv.us,PROXY
+DOMAIN-SUFFIX,byteoversea.com,PROXY
+DOMAIN-SUFFIX,ibyteimg.com,PROXY
+DOMAIN-SUFFIX,muscdn.com,PROXY
+DOMAIN-SUFFIX,musical.ly,PROXY
+DOMAIN-SUFFIX,p16-tiktokcdn.com,PROXY,PROXY
+# --- Bloqueio de anuncios / privacidade (camada de dominio) ---
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Advertising/Advertising.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Privacy/Privacy.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Hijacking/Hijacking.list,REJECT
+
+# --- YouTube: forca TCP (QUIC) para os rewrites de anuncio funcionarem ---
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+
+# --- Roteamento ---
+GEOIP,CN,DIRECT
+FINAL,DIRECT
+FINAL,DIRECT
+
+[URL Rewrite]
+# --- Anuncios do YouTube ---
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) _ reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject-200
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
+
+[Header Rewrite]
+# --- Spotify: remove cache 304 no customize ---
+http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize$ header-del if-none-match
+
+[Map Local]
+^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad 'data-type=text data="" status-code=200'
+
+[Script]
+# ================= ALIGHT MOTION PRO =================
+AlightMotion = type=http-response,pattern=^https:\/\/us-central1-alight-creative\.cloudfunctions\.net\/getAccountStatusAndLicenses,requires-body=true,max-size=131072,script-path=https://raw.githubusercontent.com/iSteal-it/script/refs/heads/main/alight-motion.json,timeout=10,enable=true
+
+# ================= SPOTIFY PREMIUM =================
+spotify-json = type=http-request,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(artistview\/v1\/artist|album-entity-view\/v2\/album)\/,requires-body=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js,enable=true
+spotify-proto = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js,script-update-interval=0,enable=true
+
+# ================= PICSART PRO =================
+PicsArt = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases,script-path=https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/js/PicsArt.js,requires-body=true,timeout=60,enable=true
+PicsArtStorages = type=http-request,pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages,script-path=https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/js/PicsArtStorages.js,requires-body=true,timeout=60,enable=true
+
+# ================= YOUTUBE PREMIUM =================
+youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/js/youtube.response.js,enable=true
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,engine=jsc,script-path=https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/js/youtube.response.js,argument="{"lyricLang":"pt","captionLang":"pt","blockUpload":true,"blockImmersive":true,"debug":false}",enable=true
+
+[MITM]
+ca-passphrase = 6qsnyoQY
+ca-p12 = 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
+enable = true
+hostname = spclient.wg.spotify.com, *spclient.spotify.com, us-central1-alight-creative.cloudfunctions.net, api.picsart.com, youtubei.googleapis.com, *.googlevideo.com, -redirector*.googlevideo.com, www.youtube.com, s.youtube.com
